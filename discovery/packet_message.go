@@ -50,3 +50,4 @@ const (
 func declaredMessageLength(data string) int {
 	return min(len(data), maxDeclaredMessageData)
 }
+

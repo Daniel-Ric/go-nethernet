@@ -36,3 +36,4 @@ func (pk *ResponsePacket) Write(w io.Writer) {
 	hex.Encode(data, pk.ApplicationData)
 	writeBytes[uint32](w, data)
 }
+

@@ -343,3 +343,4 @@ func TestClientProbeRequestIDMatchesSignalPath(t *testing.T) {
 		t.Fatalf("Signal POST path = %q, want %q", got, want)
 	}
 }
+

@@ -397,3 +397,4 @@ func parsePublicKey(data []byte) (*ecdsa.PublicKey, error) {
 	// Additional validation is left to the JOSE implementation.
 	return key, nil
 }
+

@@ -386,3 +386,4 @@ func (c *Client) notifySignal(signal *nethernet.Signal) {
 		_ = n.NotifySignal(signal)
 	}
 }
+

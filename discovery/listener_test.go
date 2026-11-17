@@ -260,3 +260,4 @@ func TestExpiryLifetimesMatchVanilla(t *testing.T) {
 		t.Errorf("addressLifetime = %v, want %v", addressLifetime, time.Minute)
 	}
 }
+

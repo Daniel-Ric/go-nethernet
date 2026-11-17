@@ -208,3 +208,4 @@ func sealPayload(payload []byte) []byte {
 	hash.Write(payload)
 	return append(hash.Sum(nil), encrypt(payload)...)
 }
+

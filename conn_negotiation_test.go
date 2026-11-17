@@ -650,3 +650,4 @@ func dialPair(t *testing.T) (dialed, accepted net.Conn) {
 	t.Cleanup(func() { _ = accepted.Close() })
 	return dialed, accepted
 }
+

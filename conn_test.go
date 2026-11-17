@@ -368,8 +368,22 @@ func TestLatencyExcludesDelayedAcknowledgement(t *testing.T) {
 	}
 
 	// Host candidates on one machine answer ICE connectivity checks far within this bound.
+	// Wait for an ICE sample rather than assuming the first consent check has
+	// completed after exactly one second. Windows may measure a loopback RTT of
+	// zero; ResponsesReceived distinguishes that from an unmeasured pair.
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		stats, ok := clientConn.ice.GetSelectedCandidatePairStats()
+		if ok && stats.ResponsesReceived > 0 {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("ICE did not produce a latency sample")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
 	const limit = interval / 5
-	if latency := clientConn.Latency(); latency <= 0 || latency >= limit {
-		t.Fatalf("Latency() = %v, want within (0, %v); SCTP SRTT is %.1fms", latency, limit, clientConn.sctp.Stats().SmoothedRoundTripTime*1000)
+	if latency := clientConn.Latency(); latency < 0 || latency >= limit {
+		t.Fatalf("Latency() = %v, want within [0, %v); SCTP SRTT is %.1fms", latency, limit, clientConn.sctp.Stats().SmoothedRoundTripTime*1000)
 	}
 }

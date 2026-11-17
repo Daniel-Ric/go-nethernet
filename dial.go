@@ -484,3 +484,4 @@ func (d *dialerNotifier) NotifySignal(signal *Signal) bool {
 		return false
 	}
 }
+

@@ -123,3 +123,4 @@ const (
 	GameTypeCreative
 	GameTypeAdventure
 )
+

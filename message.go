@@ -240,3 +240,4 @@ func (c *dataChannel) stop() {
 func (c *dataChannel) endRead() {
 	c.readOnce.Do(func() { close(c.readDone) })
 }
+

@@ -1033,3 +1033,4 @@ type negotiator interface {
 }
 
 var ErrUnsupported = errors.New("nethernet: unsupported")
+

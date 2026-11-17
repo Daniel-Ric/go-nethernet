@@ -150,3 +150,4 @@ func (h *Header) Write(w io.Writer) {
 	_ = binary.Write(w, binary.LittleEndian, h.SenderID)
 	_, _ = w.Write(make([]byte, 8))
 }
+

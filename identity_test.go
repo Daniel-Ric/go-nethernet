@@ -245,3 +245,4 @@ func newIdentityTestTokenWithJSONWebKey(privateKey *ecdsa.PrivateKey, expiresAt 
 		PublicKey: &jose.JSONWebKey{Key: &privateKey.PublicKey},
 	}).Serialize()
 }
+
