@@ -452,6 +452,9 @@ func TestMulticast6RequestReachesJoinedSocket(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = client.Close() })
+	if err := ipv6.NewPacketConn(l.conn).SetMulticastLoopback(true); err != nil {
+		t.Fatal(err)
+	}
 	if err := ipv6.NewPacketConn(client.conn).SetMulticastLoopback(true); err != nil {
 		t.Fatal(err)
 	}
